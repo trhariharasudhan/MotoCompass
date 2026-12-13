@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>MotoCompass — ride together</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="/static/app.css" />
+  <link rel="icon" href="/static/icon.svg" />
+</head>
+<body>
+  <section id="start" class="start">
+    <div class="start-card">
+      <img src="/static/icon.svg" alt="" width="56" height="56" />
+      <h1>MotoCompass</h1>
+      <p class="lead">Share your live location with your riding group, see everyone on one map, and get an alert when someone stops, falls behind or presses SOS.</p>
+      <form id="createForm" class="stack">
+        <label for="createName">Your name</label>
+        <input id="createName" maxlength="24" autocomplete="nickname" required placeholder="e.g. Hari" />
+        <button type="submit" class="primary">Start a new ride</button>
+      </form>
+      <div class="or">or join one</div>
+      <form id="joinForm" class="stack">
+        <label for="joinCode">Ride code</label>
+        <input id="joinCode" maxlength="6" autocapitalize="characters" required placeholder="6 letters" />
+        <label for="joinName">Your name</label>
+        <input id="joinName" maxlength="24" autocomplete="nickname" required />
+        <button type="submit">Join ride</button>
+      </form>
+      <p id="startError" class="error" role="alert"></p>
+      <p class="fine">Only people with the code can see the ride. Locations are kept in memory while the ride is active and are never stored.</p>
+    </div>
+  </section>
+
+  <section id="ride" class="ride" hidden>
+    <div id="map" aria-label="Map of riders"></div>
+    <header class="bar">
+      <div>
+        <div class="code-label">Ride code</div>
+        <button id="shareBtn" class="code" title="Share the ride link"></button>
+      </div>
+      <div class="bar-actions">
+        <button id="followBtn" class="chip on" aria-pressed="true">Follow me</button>
+        <button id="leaveBtn" class="chip">Leave</button>
+      </div>
+    </header>
+    <div id="alerts" class="alerts" aria-live="assertive"></div>
+    <div class="panel">
+      <div id="status" class="status">Waiting for GPS…</div>
+      <ul id="riders" class="riders"></ul>
+      <button id="sosBtn" class="sos-btn" aria-pressed="false">SOS</button>
+    </div>
+  </section>
+
+  <script src="/static/vendor/leaflet/leaflet.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
